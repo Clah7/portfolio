@@ -1,3 +1,5 @@
+> **Superseded (Dec 2026).** The site is now the Terminal × Krush65 design (CLAUDE.md). These Crate Digging mockups are kept for history only.
+
 # Design reference
 
 Exported artboards from the "Crate Digging" design canvas (`canvas.json` lists them):
