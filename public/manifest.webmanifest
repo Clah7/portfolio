@@ -1,12 +1,9 @@
 {
-  "name": "Darren Christian Liharja · Crate Digging",
-  "short_name": "Crate Digging",
+  "name": "Darren Christian Liharja",
+  "short_name": "Darren",
   "start_url": ".",
   "display": "browser",
-  "background_color": "#F3EDE2",
-  "theme_color": "#F3EDE2",
-  "icons": [
-    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" },
-    { "src": "apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
-  ]
+  "background_color": "#1E2023",
+  "theme_color": "#1E2023",
+  "icons": [{ "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" }]
 }

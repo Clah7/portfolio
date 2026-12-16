@@ -1,49 +1,72 @@
-/* Design tokens. One accent (oxblood); no gradients, glow or neon. */
+/* Design tokens: CLAUDE.md §4. Use these; don't hardcode values that have a token. */
 :root {
-  --paper: #f3ede2; /* page background (off-white paper) */
-  --paper-raised: #fbf7ef;
-  --ink: #1b1714; /* text */
-  --muted: #5a5048; /* secondary text, AA on --paper */
-  --line: #cfc4b2; /* hairlines */
-  --accent: #7b2622; /* oxblood: the ONE accent */
-  --accent-hover: #561814;
-  --accent-ink: #f7f1e4; /* text on accent */
-  --kraft: #b8864f; /* box */
-  --kraft-light: #d2a06a;
-  --kraft-dark: #9c6d3b;
-  --label-paper: #f7f1e4;
-  --tape: rgba(214, 176, 112, 0.62);
-  --ph-bg: #e9dcc3;
-  --ph-ink: #5a3a1a; /* visible [PLACEHOLDER] chips */
-  --focus: 3px solid var(--accent);
-  --radius-pill: 999px;
-  --tap: 44px; /* minimum touch target */
+  /* surfaces */
+  --bg-page: #1e2023; /* graphite, taken from the gray Krush65 case */
+  --bg-term: #16181a; /* terminal window body, code blocks */
+  --bg-tabbar: #1b1d20;
+  --line: #34383e; /* solid dividers, window border */
+  --line-dashed: #3a3e44; /* dashed dividers between list rows */
+  --border-strong: #4a4f56; /* image placeholder border */
 
-  /* Soft, warm, realistic shadows only */
-  --shadow-sleeve: 0 1px 0 rgba(0, 0, 0, 0.12), 0 12px 18px -10px rgba(40, 25, 10, 0.55);
-  --shadow-lift: 0 26px 30px -14px rgba(40, 25, 10, 0.55);
-  --shadow-box: 0 34px 40px -24px rgba(50, 30, 10, 0.55);
-  --shadow-paper: 0 2px 4px rgba(50, 30, 10, 0.25);
+  /* text */
+  --text: #e6e4de;
+  --text-bright: #f4f2ec; /* name, titles */
+  --text-body: #c9cacd; /* paragraphs */
+  --text-muted: #a6a8ac; /* secondary text, inactive tabs */
+  --text-dim: #8c8f94; /* prompt "%", comments */
 
-  /* Type */
-  --font-display: 'Big Shoulders', 'Avenir Next Condensed', sans-serif;
-  --font-body: 'Schibsted Grotesk', 'Helvetica Neue', sans-serif;
-  --font-marker: 'Permanent Marker', 'Marker Felt', cursive;
-  --leading-display: 0.86;
+  /* syntax: each colour has ONE meaning */
+  --syn-magenta: #d69cf0; /* user@host, Markdown #/## marks, keys (role:, email:) */
+  --syn-blue: #7faef2; /* paths and folders */
+  --syn-green: #98d489; /* valid commands, help names, values, diff "+" */
+  --syn-red: #f08a8a; /* unknown commands, errors, diff "-" */
+  --syn-yellow: #e8c872; /* flags (-l), [NEEDS DATA] placeholders */
+  --syn-cyan: #6fd0d6; /* links, link hover background, focus ring */
 
-  /* Layout */
-  --page-max: 1312px;
-  --gutter: clamp(16px, 4.5vw, 64px);
+  /* keyboard */
+  --keycap: #f1f0eb;
+  --keycap-pressed: #ffffff;
+  --keycap-side: #c9c6bd;
+  --legend: #1a1a1a;
+  --legend-project: #2f5fb8;
+  --legend-section: #7a35a0;
+  --dot-section: #8a3fb0;
+  --case-top: #80848a;
+  --case-bottom: #6e7277;
+  --case-base: #5e4634; /* copper bottom: a thin bronze edge only */
+  --case-base-dark: #3e2e22;
 
-  /* Motion: everything animated reads these, so reduced motion is one switch */
-  --motion: 1;
-  --duration: 280ms;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
+  /* type */
+  --font: 'Martian Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --type-name: 700 clamp(26px, 4.4vw, 48px) / 1.15 var(--font);
+  --type-case-title: 700 clamp(40px, 6vw, 64px) / 1.05 var(--font);
+  --type-h2: 700 22px / 1.3 var(--font);
+  --type-dir: 700 17px / 1.7 var(--font);
+  --type-lead: 400 18px / 1.7 var(--font);
+  --type-read: 400 16px / 1.8 var(--font);
+  --type-term: 400 15px / 1.7 var(--font);
+  --type-small: 400 13px / 1.6 var(--font);
+  --type-keycap: 500 12px / 1 var(--font);
+  --wide: 112.5%;
+  --narrow: 87.5%;
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --motion: 0;
-    --duration: 0ms;
-  }
+  /* spacing and size */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 20px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 56px;
+  --space-8: 72px;
+  --space-9: 96px;
+  --w-content: 1040px;
+  --w-case: 900px;
+  --h-touch: 44px;
+  --r-window: 14px;
+  --r-block: 10px;
+  --r-keycap: 8px;
+
+  /* motion */
+  --press: 100ms ease-out;
 }

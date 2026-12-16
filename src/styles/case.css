@@ -1,0 +1,362 @@
+/* Case study pages: `cat work/<project>/README.md`. CLAUDE.md §3, §14. */
+
+.column--case {
+  max-width: calc(var(--w-case) + 2 * var(--space-6));
+}
+
+.case {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-9);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: var(--h-touch);
+  text-decoration: none;
+}
+
+.back__note,
+.case__nav-note {
+  color: var(--text-muted);
+}
+
+.case .cmdline {
+  margin-top: var(--space-3);
+}
+
+.case__doc:focus {
+  outline: none;
+}
+
+/* Frontmatter */
+.frontmatter {
+  display: grid;
+  gap: var(--space-1) 0;
+  margin-top: var(--space-5);
+  padding-block: var(--space-3);
+  border-block: 1px dashed var(--line-dashed);
+}
+
+.frontmatter__row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.frontmatter dt {
+  color: var(--syn-magenta);
+}
+
+.case__title {
+  margin-top: var(--space-6);
+  font: var(--type-case-title);
+  font-stretch: var(--wide);
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+  overflow-wrap: anywhere;
+}
+
+.md-mark {
+  color: var(--syn-magenta);
+}
+
+.case__lead {
+  max-width: 62ch;
+  margin-top: var(--space-5);
+  font: var(--type-lead);
+  font-stretch: var(--narrow);
+  color: var(--text-body);
+}
+
+.case__section {
+  margin-top: var(--space-7);
+}
+
+.case__section h2 {
+  font: var(--type-h2);
+  font-stretch: var(--wide);
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+}
+
+.stage-comment {
+  margin-top: var(--space-1);
+  font: var(--type-small);
+  font-stretch: var(--narrow);
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+.case__section > p,
+.case__section > .bullets,
+.takeaway {
+  max-width: 68ch;
+  margin-top: var(--space-3);
+  font: var(--type-read);
+  font-stretch: var(--narrow);
+  color: var(--text-body);
+}
+
+.bullets {
+  padding-left: 0;
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 2ch;
+}
+
+.bullets li + li {
+  margin-top: var(--space-2);
+}
+
+.bullets li::before {
+  content: '-';
+  position: absolute;
+  left: 0;
+  color: var(--text-dim);
+}
+
+/* Figures share a terminal-window look: a filename bar over a dark body. */
+.fig,
+.diff,
+.slot {
+  margin-top: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-block);
+  background: var(--bg-term);
+  overflow: hidden;
+}
+
+.fig__bar,
+.diff__file {
+  padding: var(--space-2) var(--space-3);
+  font: var(--type-small);
+  font-stretch: var(--narrow);
+  color: var(--text-muted);
+  background: var(--bg-tabbar);
+  border-bottom: 1px solid var(--line);
+}
+
+.fig__body {
+  padding: var(--space-5);
+}
+
+.fig__caption {
+  padding: 0 var(--space-5) var(--space-5);
+  font: var(--type-small);
+  font-stretch: var(--narrow);
+  color: var(--text-dim);
+}
+
+.shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.shot {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.shots--phone .shot {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
+.shots--tablet .shot {
+  flex: 1 1 320px;
+}
+
+@media (max-width: 760px) {
+  .shots--phone .shot {
+    flex-basis: calc(50% - var(--space-5) / 2);
+  }
+}
+
+.shot img {
+  width: 100%;
+  border-radius: var(--r-block);
+  border: 1px solid var(--line);
+}
+
+.shot__caption {
+  font: var(--type-small);
+  font-stretch: var(--narrow);
+  color: var(--text-muted);
+}
+
+.fig--image .fig__body img {
+  margin-inline: auto;
+  border-radius: 6px;
+}
+
+/* Pipeline */
+.pipe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 0;
+  margin: 0;
+}
+
+.pipe__step {
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+.pipe__step + .pipe__step::before {
+  content: ' ';
+}
+
+.pipe__bar {
+  color: var(--syn-green);
+}
+
+/* Chart */
+.chart__title {
+  color: var(--text);
+}
+
+.chart__metric {
+  color: var(--text-muted);
+}
+
+.chart {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.chart__row {
+  display: grid;
+  grid-template-columns: minmax(0, 20ch) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.chart__row dt {
+  color: var(--text-muted);
+}
+
+.chart__row dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.chart__bar {
+  display: block;
+  width: var(--w);
+  max-width: calc(100% - 7ch);
+  height: 14px;
+  background: var(--text-body);
+  border-radius: 2px;
+}
+
+.chart__row:last-child .chart__bar {
+  background: var(--text-bright);
+}
+
+/* Decision diff */
+.diff__body {
+  padding: var(--space-3) 0;
+}
+
+.diff__hunk + .diff__hunk {
+  margin-top: var(--space-3);
+}
+
+.diff__topic {
+  padding: 0 var(--space-3);
+  color: var(--text-dim);
+}
+
+.diff__line {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  padding: 2px var(--space-3);
+}
+
+.diff__line--del {
+  background: rgb(240 138 138 / 0.1);
+  color: var(--syn-red);
+}
+
+.diff__line--add {
+  background: rgb(152 212 137 / 0.1);
+  color: var(--syn-green);
+  font-weight: 600;
+}
+
+.diff__line del {
+  text-decoration-thickness: 1px;
+}
+
+.diff__line ins {
+  text-decoration: none;
+}
+
+.diff__why {
+  max-width: calc(68ch + 4ch);
+  padding: var(--space-1) var(--space-3) 0 calc(var(--space-3) + 2ch);
+  color: var(--text-body);
+}
+
+.takeaway {
+  margin-top: var(--space-5);
+}
+
+/* Missing image (dev only) */
+.slot {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Bottom nav */
+.case__nav {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px dashed var(--line-dashed);
+}
+
+.case__nav a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--h-touch);
+  text-decoration: none;
+}
+
+.case__nav a > span + span,
+.back > span + span {
+  margin-left: 1ch;
+}
+
+@media (max-width: 760px) {
+  .frontmatter__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .fig__body {
+    padding: var(--space-3);
+  }
+  .chart__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}

@@ -1,0 +1,233 @@
+/* The Krush65 (CSS box geometry) and the 2D keycaps. CLAUDE.md §7–8, §10. */
+
+.kb-area {
+  position: relative;
+  height: 430px;
+  margin-top: var(--space-5);
+  overflow: hidden;
+  /* The crop fades out instead of cutting the bottom row. */
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+
+.kb {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 1054px; /* 16u plate + 2 × 18px case padding */
+  margin-left: -527px;
+  transform: perspective(1500px) rotateX(36deg) scale(1.22);
+  transform-origin: 50% -30%;
+}
+
+.kb__case {
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(var(--case-top), var(--case-bottom));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 12px 0 var(--case-base),
+    0 13px 0 var(--case-base-dark),
+    0 50px 70px rgb(0 0 0 / 0.55);
+}
+
+.kb__plate {
+  position: relative;
+  width: 1018px;
+  height: 314px;
+}
+
+.key {
+  position: absolute;
+  display: block;
+  height: 58px;
+  padding: 7px 8px;
+  border-radius: var(--r-keycap);
+  background: var(--keycap);
+  border-bottom: 6px solid var(--keycap-side);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  color: var(--legend);
+  font: var(--type-keycap);
+  font-stretch: var(--narrow);
+  text-decoration: none;
+}
+
+.key__legend {
+  display: block;
+}
+
+.key--mod .key__legend {
+  font-size: 10px;
+}
+
+.key__sub {
+  position: absolute;
+  left: 8px;
+  bottom: 5px;
+  font: 600 9px / 1 var(--font);
+  font-stretch: 75%;
+}
+
+.key__dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.key--project .key__sub {
+  color: var(--legend-project);
+}
+.key--project .key__dot {
+  background: var(--legend-project);
+}
+.key--section .key__sub {
+  color: var(--legend-section);
+}
+.key--section .key__dot {
+  background: var(--dot-section);
+}
+
+a.key:hover {
+  background: var(--keycap-pressed);
+  color: var(--legend) !important;
+  box-shadow: 0 0 0 3px var(--syn-cyan);
+}
+
+a.key:hover .key__sub {
+  color: inherit;
+}
+a.key--project:hover .key__sub {
+  color: var(--legend-project) !important;
+}
+a.key--section:hover .key__sub {
+  color: var(--legend-section) !important;
+}
+
+.key.is-pressed {
+  height: 54px;
+  transform: translateY(4px);
+  border-bottom-width: 2px;
+  background: var(--keycap-pressed);
+  box-shadow:
+    0 0 0 2px var(--syn-green),
+    0 0 22px rgb(152 212 137 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .key {
+    transition:
+      transform var(--press),
+      height var(--press),
+      border-bottom-width var(--press),
+      box-shadow var(--press),
+      background-color var(--press);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2D keycaps: the Work list (40×38) and the phone grid               */
+/* ------------------------------------------------------------------ */
+
+.keycap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: none;
+  width: 40px;
+  height: 38px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: var(--keycap);
+  border-bottom: 4px solid var(--keycap-side);
+  color: var(--legend);
+  font: var(--type-keycap);
+  font-stretch: var(--narrow);
+  text-decoration: none;
+}
+
+.keycap__dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--legend-project);
+}
+
+.keycap--section .keycap__dot {
+  background: var(--dot-section);
+}
+
+.keycap__sub {
+  font: 600 9px / 1 var(--font);
+  font-stretch: 75%;
+  color: var(--legend-project);
+}
+
+.keycap--section .keycap__sub {
+  color: var(--legend-section);
+}
+
+.keygrid {
+  display: none;
+}
+
+.keygrid ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.keycap--grid {
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+  padding: 8px 9px 7px;
+  border-radius: 9px;
+  border-bottom-width: 5px;
+  font-size: 15px;
+}
+
+a.keycap:hover {
+  background: var(--keycap-pressed);
+  box-shadow: 0 0 0 3px var(--syn-cyan);
+}
+
+a.keycap--project:hover .keycap__sub {
+  color: var(--legend-project) !important;
+}
+a.keycap--section:hover .keycap__sub {
+  color: var(--legend-section) !important;
+}
+
+a.keycap:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Phones: flatter camera, keyboard is decoration, grid takes the taps */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .kb-area {
+    height: 250px;
+  }
+  .kb {
+    top: 16px;
+    transform: perspective(1500px) rotateX(24deg) scale(0.42);
+    transform-origin: 50% 0;
+  }
+  .keygrid {
+    display: block;
+    width: 100%;
+    max-width: calc(var(--w-content) + 2 * var(--space-6));
+    margin: calc(-1 * var(--space-6)) auto 0;
+    padding-inline: var(--space-4);
+  }
+}

@@ -22,12 +22,20 @@ jobs:
     steps:
       - name: Check out the repo
         uses: actions/checkout@v7
-      # Builds with `npm run build` and uploads dist/ as the Pages artifact.
-      # astro.config.mjs reads GITHUB_REPOSITORY to set `site` and `base`.
-      - name: Install, build and upload
-        uses: withastro/action@v6
+      - name: Set up Node
+        uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+      # vite.config.ts reads GITHUB_REPOSITORY to set the base path and site URL.
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build
