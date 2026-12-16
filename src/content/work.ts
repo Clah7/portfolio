@@ -6,7 +6,6 @@
  * flags in yellow and production leaves out.
  * Keep internal team, client and product names out of M-DAQ (generic wording).
  */
-import { needs } from '../lib/html.ts';
 import type { CaseStudy } from './types.ts';
 
 export const work: CaseStudy[] = [
@@ -16,17 +15,27 @@ export const work: CaseStudy[] = [
     key: 'K',
     title: 'Krops',
     short: 'Drone imagery that shows oil palm smallholders which trees need extra fertilizer.',
-    listRole: 'AI/ML',
+    listRole: 'ML engineer',
     summary:
       'Drone imagery that tells independent oil palm smallholders which trees need extra fertilizer, instead of spreading the same dose across the whole field.',
     details: [
-      { key: 'role', value: 'AI/ML, one of two on the team' },
+      { key: 'role', value: 'Machine learning engineer, one of two on AI/ML' },
       { key: 'team', value: '8 people, Apple Developer Academy' },
       { key: 'for', value: 'Independent oil palm smallholders farming about 2–4 ha' },
-      { key: 'timeline', value: needs('timeline') },
-      { key: 'stack', value: needs('stack') },
+      { key: 'timeline', value: 'Oct–Dec 2026' },
+      { key: 'stack', value: 'CoreML, Python, WeatherKit' },
     ],
-    hero: { kind: 'slot', filename: 'krops/hero.webp', needs: 'a drone map or field photo' },
+    hero: {
+      kind: 'image',
+      label: 'tree-detection.webp',
+      shot: {
+        src: 'records/krops/hero.webp',
+        width: 1200,
+        height: 1024,
+        alt: 'A top-down drone map of an oil palm plot. Each palm crown the model found sits in a thin red box labelled with a tree number and a score, such as T19 0.50.',
+        caption: 'Every palm the model found on the drone map, boxed and numbered.',
+      },
+    },
     challenge: [
       "Smallholders apply fertilizer evenly, regardless of each tree's need. The team set out to make tree-by-tree dosing practical on a 2–4 ha farm, working with farmers in the field and their own drone.",
     ],
@@ -44,19 +53,27 @@ export const work: CaseStudy[] = [
         topic: 'Camera',
         dropped: 'NDRE camera (planned)',
         kept: 'RGB camera',
-        why: needs('why the camera changed from NDRE to RGB'),
+        why: 'A regular drone camera, without expensive sensors.',
       },
     ],
     how: [
       'A drone with an RGB camera maps greenness zone by zone, as a signal of nutrient absorption. An automatic spreader doses each tree.',
+      'The Krops app connects to the spreader over Bluetooth.',
       'Village cooperatives and mills (KUD/PKS) pay, not farmers.',
     ],
     built: [
-      "Isolating individual palm trees in drone imagery, and calibrating greenness against solar radiation and weather data, which sets each tree's fertilizer baseline.",
+      {
+        list: [
+          'Trained a tree-detection model on more than 10,000 oil palm plantation images to locate individual trees on drone orthomosaics, with 77% accuracy, running fully on device with CoreML.',
+          "Scored each tree's canopy greenness with the VARI index, ranking trees into four health tiers against the rest of the same plantation, so smallholders can spot nutrient deficiency.",
+          "Calibrated the greenness scores against sun angle, solar irradiance and weather at capture time, so differences between trees reflect nutrient uptake rather than lighting. This sets each tree's fertilizer baseline.",
+        ],
+      },
     ],
     result: [
-      'One of three Apple Developer Academy Batam teams selected to present at the showcase in Jakarta, 1 December 2026.',
-      needs('field results and next steps'),
+      'One of three Apple Developer Academy Batam teams selected to present Krops at the Apple Graduate Showcase 2026 in Jakarta (1 December 2026), among 725 graduates from five academies.',
+      'Krops is running on 12 ha of smallholder oil palm farms in Bintan.',
+      'Next steps, still at the concept stage: an autonomous fertilizer robot that follows the Krops map, scheduled drone flights to keep the tree map current, and a trunk-mounted sensor for daily monitoring between flights.',
     ],
   },
   {
@@ -156,7 +173,9 @@ export const work: CaseStudy[] = [
         ],
       },
     ],
-    result: ['Tested with users.', needs('what the user tests found')],
+    result: [
+      'Tested with users. They were engaged with the content, and the feedback showed the sound quality needs to improve.',
+    ],
   },
   {
     slug: 'earthhunt',
@@ -227,7 +246,7 @@ export const work: CaseStudy[] = [
       },
       'The team built the on-device image recognition (MobileCLIP-S2) and speech recognition.',
     ],
-    result: [needs('outcome')],
+    result: ['Released as a TestFlight build.'],
   },
   {
     slug: 'mdaq',
@@ -313,7 +332,7 @@ export const work: CaseStudy[] = [
         ],
       },
     ],
-    result: [needs('confirm before publishing: document review time down 40%')],
+    result: ['Cut document review time by 40% compared with the previous automated review.'],
   },
   {
     slug: 'power-smart',
